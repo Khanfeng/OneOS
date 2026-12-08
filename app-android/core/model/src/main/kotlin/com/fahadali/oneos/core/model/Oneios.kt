@@ -63,7 +63,7 @@ object OneiosSystem {
      * ([OneiosImageChoice.of]). Since OneiOS issue 100 also the Galaxy S25 Ultra (SM-S938, pa3q), S25+ (SM-S936, pa2q),
      * S25 (SM-S931, pa1q; all SM8750) and S26 Ultra (SM-S948, m3q, SM8850), which have OneiOS host rows
      * (galaxy-s25-ultra, galaxy-s25-plus, galaxy-s25, galaxy-s26-ultra) and make iOS 27; and since OneiOS issue 111 the
-     * Galaxy S23 (SM-S911, dm1q, SM8550), which has the galaxy-s23 host row (1080x2340@120) and makes iOS 27. A phone no profile matches
+     * Galaxy S23 (SM-S911, dm1q, SM8550), which has the galaxy-s23 host row (1080x2340@120) and makes iOS 27. In the Khanfeng fork also the Galaxy Z Flip6 (SM-F741, b6q, SM8650), which has the galaxy-flip6 host row (1080x2640@120) and makes iOS 27. A phone no profile matches
      * (an SM-S941, an SCG36) is not offered. Only the S24 Ultra path has run through this app here; every other phone
      * is untested on hardware through it and warned by [gate].
      */
@@ -78,6 +78,7 @@ object OneiosSystem {
         Profiles.ID_S_8850_JP,
         Profiles.ID_S_9965,
         Profiles.ID_A56,
+        Profiles.ID_FLIP6,
     )
 
     /**
@@ -634,12 +635,12 @@ data class OneiosRelease(
 )
 
 /**
- * OneiOS's releases (github.com/akshaynexus/OneiOS): they carry only OneiOS's
+ * OneiOS's releases (github.com/Khanfeng/OneiOS-for-flip6, this fork): they carry only OneiOS's
  * own code. The runtime is the asset `oneios-runtime-<version>-arm64.tar.zst`
  * with `<that name>.sha256` beside it. The latest release, or a pinned tag.
  */
 object OneiosReleases {
-    const val REPO = "akshaynexus/OneiOS"
+    const val REPO = "Khanfeng/OneiOS-for-flip6"
     const val PAGE_URL = "https://github.com/$REPO/releases"
     const val LATEST_API = "https://api.github.com/repos/$REPO/releases/latest"
     private const val DOWNLOAD_PREFIX = "https://github.com/$REPO/releases/download/"
