@@ -49,10 +49,10 @@ class OneiosTest {
     // --- Where it is offered ---------------------------------------------------
 
     @Test
-    fun theS24UltraTheS25sTheS26sAndTheA56AreOfferedOnlyTheS24UltraIsTested() {
+    fun theS24UltraTheS25sTheS26sTheA56AndTheFlip6AreOfferedOnlyTheS24UltraIsTested() {
         val offered = setOf(
             Profiles.ID_S_ULTRA_8650, Profiles.ID_S_ULTRA_8750, Profiles.ID_S_PLUS_8750, Profiles.ID_S_8750, Profiles.ID_S_8550, Profiles.ID_S_ULTRA_8850,
-            Profiles.ID_S_8850, Profiles.ID_S_8850_JP, Profiles.ID_S_9965, Profiles.ID_A56,
+            Profiles.ID_S_8850, Profiles.ID_S_8850_JP, Profiles.ID_S_9965, Profiles.ID_A56, Profiles.ID_FLIP6,
         )
         for (p in Profiles.BUILT_IN) {
             assertEquals(p.id, p.id in offered, OneiosSystem.offeredOn(p))
@@ -89,6 +89,9 @@ class OneiosTest {
         // The Galaxy A56 (OneiOS issue 73): offered, with iOS 16.5; untested on an A56.
         assertTrue(OneiosSystem.offeredOn("SM-A566B", "a56x", "s5e8855"))
         assertFalse(OneiosSystem.testedOn(Profiles.resolve("SM-A566B", "a56x", "s5e8855").profile))
+        // The Galaxy Z Flip6 (the Khanfeng fork): offered on flip6 (SM-F741/b6q/SM8650), untested here.
+        assertTrue(OneiosSystem.offeredOn("SM-F741B", "b6q", "SM8650"))
+        assertFalse(OneiosSystem.testedOn(Profiles.resolve("SM-F741B", "b6q", "SM8650").profile))
         // The same model number on another chip or codename is not that phone.
         assertFalse(OneiosSystem.offeredOn("SM-S928B", "e3s", "s5e9945"))
         assertFalse(OneiosSystem.offeredOn("SM-S938B", "pa3q", "SM8650"))
@@ -620,7 +623,7 @@ class OneiosTest {
 
     // --- Releases ----------------------------------------------------------------
 
-    private fun release(vararg assets: Pair<String, Long>, tag: String = "v0.1.0", host: String = "https://github.com/Khanfeng/OneiOS-for-flip6") = """
+    private fun release(vararg assets: Pair<String, Long>, tag: String = "v0.1.0", host: String = "https://github.com/akshaynexus/OneiOS") = """
         {"tag_name": "$tag", "name": "OneiOS $tag", "draft": false, "assets": [
           ${assets.joinToString(",") { (n, s) -> """{"name": "$n", "size": $s, "browser_download_url": "$host/releases/download/$tag/$n"}""" }}
         ]}
@@ -633,8 +636,8 @@ class OneiosTest {
         assertEquals("v0.1.0", r.tag)
         assertEquals("0.1.0", r.version)
         assertEquals(1234L, r.assetBytes)
-        assertEquals("https://github.com/Khanfeng/OneiOS-for-flip6/releases/download/v0.1.0/$name", r.assetUrl)
-        assertEquals("https://github.com/Khanfeng/OneiOS-for-flip6/releases/download/v0.1.0/$name.sha256", r.sha256Url)
+        assertEquals("https://github.com/akshaynexus/OneiOS/releases/download/v0.1.0/$name", r.assetUrl)
+        assertEquals("https://github.com/akshaynexus/OneiOS/releases/download/v0.1.0/$name.sha256", r.sha256Url)
     }
 
     @Test
@@ -655,9 +658,9 @@ class OneiosTest {
 
     @Test
     fun theLatestOrAPinnedTag() {
-        assertEquals("https://api.github.com/repos/Khanfeng/OneiOS-for-flip6/releases/latest", OneiosReleases.apiUrl(null))
+        assertEquals("https://api.github.com/repos/akshaynexus/OneiOS/releases/latest", OneiosReleases.apiUrl(null))
         assertEquals(OneiosReleases.LATEST_API, OneiosReleases.apiUrl("  "))
-        assertEquals("https://api.github.com/repos/Khanfeng/OneiOS-for-flip6/releases/tags/v0.1.0", OneiosReleases.apiUrl("v0.1.0"))
+        assertEquals("https://api.github.com/repos/akshaynexus/OneiOS/releases/tags/v0.1.0", OneiosReleases.apiUrl("v0.1.0"))
         for (bad in listOf("../x", "a/b", "a b", "v1?x=1", "-v1")) {
             assertTrue(bad, runCatching { OneiosReleases.apiUrl(bad) }.isFailure)
         }
